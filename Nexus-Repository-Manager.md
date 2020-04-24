@@ -15,23 +15,23 @@ Containerization
 Running NXRM in a Docker container may reduce the impact of a successful attack. Without containerisation, if a malicious person succesfully exploits a service and gains root access, they could do damage to other services running on the host. On the other hand, containerising means a succesful attack on that service is restricted to the container running that service. The NXRM3 docker images can be found at: https://hub.docker.com/r/sonatype/nexus3/.
 docker pull sonatype/nexus3
 
-# docker run -d -p 8081:8081 --name nexus \
--v nexus-data:/nexus-data \
---restart=always \
-sonatype/nexus3 
+`# docker run -d -p 8081:8081 --name nexus \`
+`-v nexus-data:/nexus-data \`
+`--restart=always \`
+`sonatype/nexus3 `
 
 提示：创建容器的时候报错WARNING: IPv4 forwarding is disabled. Networking will not work.
-# vim  /usr/lib/sysctl.d/00-system.conf
-net.ipv4.ip_forward=1  ##添加代码
-# systemctl restart network #重启network服务,删除错误的容器，再次创建新容器
+`# vim  /usr/lib/sysctl.d/00-system.conf`
+`net.ipv4.ip_forward=1  ##添加代码`
+`# systemctl restart network #重启network服务,删除错误的容器，再次创建新容器`
 
-firewall-cmd --zone=public --add-port=8081/tcp --permanent   #防火墙开放8081端口
-firewall-cmd --reload #使其生效
-curl -u admin:admin123 http://localhost:8081/service/metrics/ping #测试
+`firewall-cmd --zone=public --add-port=8081/tcp --permanent   #防火墙开放8081端口`
+`firewall-cmd --reload #使其生效`
+`curl -u admin:admin123 http://localhost:8081/service/metrics/ping #测试`
 
 访问：http://192.168.1.178:8081  账号admin
-docker inspect -f '{{.Mounts}}' nexus ##查看容器的数据卷在主机的目录
-more /var/lib/docker/volumes/nexus-data/_data/admin.password ##登录界面有提示
+`docker inspect -f '{{.Mounts}}' nexus ##查看容器的数据卷在主机的目录`
+`more /var/lib/docker/volumes/nexus-data/_data/admin.password ##登录界面有提示`
 
 管理用户：修改admin密码：admin321
 匿名用户：匿名用户可以访问，应该禁用掉
@@ -122,31 +122,31 @@ Nexus Repository Manager采用的是基于角色的访问控制。所以权限�
 
 1）Privileges Manage 
 读懂Privilege的含义是，设置角色的前提。一般使用默认的Privilege即可，不用再创建新的Privilege。
-repository仓库的权限，包括（*、add、browse、delete、edit、read）。又分为admin管理权限和普通的view权限。
-nx-repository-admin-*-*-add ：创建仓库（create repository）功能。
-nx-repository-admin-*-*-edit：编辑repository仓库
-nx-repository-admin-*-*-delete：删除repository仓库
-nx-repository-admin-*-*-read：如果分配了这个权限，就会看到所有的仓库。不要分配read权限。
-nx-repository-admin-*-*-browse：不明白作用？不用分配，不影响create功能，分配了也不会看到所有的仓库。
-nx-blobstores-read：blob store读权限，没有，在创建库的时候不能选择blob。
-nx-component-upload：开启Upload上传菜单，可在Web界面，上传组件到Hosted仓库。发布功能。
-nx-search-read：开启Search搜索菜单，可搜索仓库中的组件，jar包。
-nx-analytics-all：All permissions for Analytics 不知道作用?
-nx-apikey-all：All permissions for APIKey 在用户（点登录后显示的登录名）下，可以添加NuGet API Key
-nx-healthcheck-read ：健康检查
-nx-healthcheck-summary-read：健康检查
-nx-healthcheck-update：开启proxy仓库的HealthCheck列的“Analyze"按钮。Click this button to request a Repository Health Check(RHC) by IQ Server. 不知道该分析按钮的真正的作用？
-nx-roles-all 角色权限。添加这个权限后，未显示角色菜单，不知道原因？
-nx-script-*-* ：没找对应的菜单，不知道作用？
-nx-selectors-all：All permissions for Analytics 启用Content Selectors菜单
-nx-atlas-all ：所有支持工具，包括分析、日志、系统信息等。
-nx-settings-all ：包括Security（Anonymous Access和Realms）菜单、System（API、Email Server、HTTP）菜单。
-nx-ssl-truststore-all ：SSL Certificates菜单
-nx-tasks-all：任务
-nx-users-all：用户
-nx-userschangepw：更改密码。建议单独设置角色。随意修改密码，可能导致已经写入到maven等配置文件中的密码，要修改。
-nx-wonderland-all：All permissions for Wonderland 不知道作用？
-nx-all ：所有权限，就是管理员权限。
+1. repository仓库的权限，包括（*、add、browse、delete、edit、read）。又分为admin管理权限和普通的view权限。
+1. nx-repository-admin-*-*-add ：创建仓库（create repository）功能。
+1. nx-repository-admin-*-*-edit：编辑repository仓库
+1. nx-repository-admin-*-*-delete：删除repository仓库
+1. nx-repository-admin-*-*-read：如果分配了这个权限，就会看到所有的仓库。不要分配read权限。
+1. nx-repository-admin-*-*-browse：不明白作用？不用分配，不影响create功能，分配了也不会看到所有的仓库。
+1. nx-blobstores-read：blob store读权限，没有，在创建库的时候不能选择blob。
+1. nx-component-upload：开启Upload上传菜单，可在Web界面，上传组件到Hosted仓库。发布功能。
+1. nx-search-read：开启Search搜索菜单，可搜索仓库中的组件，jar包。
+1. nx-analytics-all：All permissions for Analytics 不知道作用?
+1. nx-apikey-all：All permissions for APIKey 在用户（点登录后显示的登录名）下，可以添加NuGet API Key
+1. nx-healthcheck-read ：健康检查
+1. nx-healthcheck-summary-read：健康检查
+1. nx-healthcheck-update：开启proxy仓库的HealthCheck列的“Analyze"按钮。Click this button to request a Repository Health Check(RHC) by IQ Server. 不知道该分析按钮的真正的作用？
+1. nx-roles-all 角色权限。添加这个权限后，未显示角色菜单，不知道原因？
+1. nx-script-*-* ：没找对应的菜单，不知道作用？
+1. nx-selectors-all：All permissions for Analytics 启用Content Selectors菜单
+1. nx-atlas-all ：所有支持工具，包括分析、日志、系统信息等。
+1. nx-settings-all ：包括Security（Anonymous Access和Realms）菜单、System（API、Email Server、HTTP）菜单。
+1. nx-ssl-truststore-all ：SSL Certificates菜单
+1. nx-tasks-all：任务
+1. nx-users-all：用户
+1. nx-userschangepw：更改密码。建议单独设置角色。随意修改密码，可能导致已经写入到maven等配置文件中的密码，要修改。
+1. nx-wonderland-all：All permissions for Wonderland 不知道作用？
+1. nx-all ：所有权限，就是管理员权限。
 
 2）创建角色
 Role ID：G1Cloud （按产品标识创建）
@@ -157,21 +157,21 @@ Privileges：在Available选项下过滤：G1Cloud
 选择所有包含G1Cloud字符的仓库权限。（必选，设置后，拥有仓库全部操作权限）
 前提是，该产品的Repository的名字，都以G1Cloud 开头，否则只能按仓库名字逐一添加。
 Role ID：Repo-admin 
-nx-component-upload（设置后，拥有上传组件权限）
-nx-search-read （设置后，拥有查询组件权限）
-nx-repository-admin-*-*-add 
-nx-repository-admin-*-*-edit
-nx-repository-admin-*-*-delete 
-nx-blobstores-read （不设置create时候无法选择）
+1. nx-component-upload（设置后，拥有上传组件权限）
+1. nx-search-read （设置后，拥有查询组件权限）
+1. nx-repository-admin-*-*-add 
+1. nx-repository-admin-*-*-edit
+1. nx-repository-admin-*-*-delete 
+1. nx-blobstores-read （不设置create时候无法选择）
 （以上，设置后，拥有创建仓库，编辑和删除权限）
-nx-healthcheck-read 
-nx-healthcheck-summary-read
-nx-healthcheck-update
+1. nx-healthcheck-read 
+1. nx-healthcheck-summary-read
+1. nx-healthcheck-update
 （以上设置后，拥有分析仓库健康权限）
 Role ID：Support 
-nx-atlas-all （可选，设置后，拥有全部支持工具包括日志、系统信息、分析图等权限）
+1. nx-atlas-all （可选，设置后，拥有全部支持工具包括日志、系统信息、分析图等权限）
 Role ID：userpw
-nx-userschangepw （不设置，有修改需求的时候增加，允许用户自己修改密码权限）
+1. nx-userschangepw （不设置，有修改需求的时候增加，允许用户自己修改密码权限）
 说明：可以设置角色包含其他角色。
 
 3）创建用户
